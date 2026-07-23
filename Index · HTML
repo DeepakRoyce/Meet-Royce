@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepak Roy M — Business Analyst &amp; Consultant</title>
+<meta name="description" content="Deepak Roy M — MSc International Business. Business analyst and consultant based in Dublin, Ireland. Requirements, process mapping, reporting and analytics.">
+
+<!-- Social preview (optional: update the URL after you publish) -->
+<meta property="og:title" content="Deepak Roy M — Business Analyst &amp; Consultant">
+<meta property="og:description" content="MSc International Business. Requirements, process mapping, reporting and analytics. Dublin, Ireland.">
+<meta property="og:type" content="website">
+
+<!-- ============================================================
+     FONTS
+     Archivo  -> display headings
+     IBM Plex Sans -> body copy
+     IBM Plex Mono -> labels, eyebrows, data
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   Change these values to re-skin the whole page.
+   ============================================================ */
+:root{
+  /* Colour */
+  --ink:        #0B1D2C;   /* deep navy — hero background, headings */
+  --ink-soft:   #13314A;   /* secondary navy */
+  --slate:      #5B7288;   /* body text on light backgrounds */
+  --paper:      #F3F6F8;   /* page background */
+  --surface:    #FFFFFF;   /* cards */
+  --line:       #DDE5EC;   /* hairlines, borders */
+  --accent:     #0E8C8C;   /* teal — links, bars, interactive */
+  --accent-deep:#0A6F6F;
+  --brass:      #C9922E;   /* structural markers only, used sparingly */
+
+  /* Type */
+  --display: 'Archivo', system-ui, sans-serif;
+  --body:    'IBM Plex Sans', system-ui, sans-serif;
+  --mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --container: 1120px;
+  --rail: 44px;            /* left gutter for the process-flow spine */
+  --radius: 4px;           /* small radius keeps it document-like, not app-like */
+
+  /* Motion */
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* ============================================================
+   2. BASE / RESET
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;      /* smooth scroll between sections */
+  scroll-padding-top:88px;     /* stops the sticky header covering headings */
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--slate);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--display);
+  color:var(--ink);
+  line-height:1.12;
+  letter-spacing:-.02em;
+  margin:0 0 .5em;
+}
+p{ margin:0 0 1em; }
+a{ color:var(--accent-deep); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+ul{ margin:0; padding:0; list-style:none; }
+img,svg{ max-width:100%; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* Screen-reader only text */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin-inline:auto;
+  padding-inline:22px;
+}
+
+/* ============================================================
+   3. HEADER / NAVIGATION
+   ============================================================ */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(243,246,248,.82);
+  backdrop-filter:saturate(160%) blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease), background .3s var(--ease);
+}
+.site-header.is-stuck{ border-bottom-color:var(--line); }
+
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; height:68px;
+}
+.nav-mark{
+  font-family:var(--mono); font-size:13px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink); text-decoration:none;
+}
+.nav-mark span{ color:var(--brass); }
+
+.nav-links{
+  display:flex; gap:26px; align-items:center;
+}
+.nav-links a{
+  font-family:var(--mono); font-size:13px; letter-spacing:.02em;
+  color:var(--slate); text-decoration:none; position:relative; padding:4px 0;
+}
+.nav-links a::after{          /* underline grows on hover */
+  content:""; position:absolute; left:0; right:100%; bottom:0; height:1px;
+  background:var(--accent); transition:right .35s var(--ease);
+}
+.nav-links a:hover{ color:var(--ink); }
+.nav-links a:hover::after{ right:0; }
+
+/* Mobile menu button */
+.nav-toggle{
+  display:none; width:42px; height:42px; border:1px solid var(--line);
+  background:var(--surface); border-radius:var(--radius); cursor:pointer;
+  align-items:center; justify-content:center; padding:0;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after{
+  content:""; display:block; width:18px; height:1.5px; background:var(--ink);
+  transition:transform .3s var(--ease), opacity .2s var(--ease);
+}
+.nav-toggle span::before{ transform:translateY(-6px); }
+.nav-toggle span::after{ transform:translateY(4.5px); }
+.nav-toggle[aria-expanded="true"] span{ background:transparent; }
+.nav-toggle[aria-expanded="true"] span::before{ transform:rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span::after{ transform:translateY(-1.5px) rotate(-45deg); }
+
+/* ============================================================
+   4. HERO
+   Dark "blueprint" panel: the page opens with a working
+   process diagram rather than a stock photo or gradient.
+   ============================================================ */
+.hero{
+  position:relative; overflow:hidden;
+  background:var(--ink);
+  color:#B9CBDA;
+  padding:86px 0 78px;
+}
+/* Faint grid: the graph paper an analyst sketches a process on */
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(circle at 30% 40%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 30% 40%, #000 0%, transparent 78%);
+}
+.hero .container{ position:relative; z-index:1; }
+
+.hero-grid{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;
+}
+
+.hero-eyebrow{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--brass); margin-bottom:22px;
+  display:flex; align-items:center; gap:12px;
+}
+.hero-eyebrow::before{ content:""; width:26px; height:1px; background:var(--brass); }
+
+.hero h1{
+  color:#fff;
+  font-size:clamp(2.6rem, 6.4vw, 4.4rem);
+  font-weight:800; letter-spacing:-.035em; margin-bottom:.28em;
+}
+.hero-title{
+  font-family:var(--display); font-weight:600;
+  font-size:clamp(1.02rem, 2.1vw, 1.28rem);
+  color:#EAF2F7; letter-spacing:-.01em; margin-bottom:.7em;
+}
+.hero-tagline{
+  max-width:52ch; color:#93A9BC; font-size:1.02rem; margin-bottom:34px;
+}
+
+/* Spec block — reads like the header of a project brief */
+.hero-spec{
+  display:flex; flex-wrap:wrap; gap:0 34px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:18px; margin-bottom:34px;
+}
+.hero-spec div{ padding:6px 0; }
+.hero-spec dt{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:#6C8398; margin-bottom:3px;
+}
+.hero-spec dd{ margin:0; font-size:14.5px; color:#DCE7EF; }
+
+/* Buttons */
+.btn-row{ display:flex; flex-wrap:wrap; gap:14px; }
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--mono); font-size:13.5px; letter-spacing:.03em;
+  padding:14px 22px; border-radius:var(--radius); text-decoration:none;
+  border:1px solid transparent; cursor:pointer;
+  transition:transform .25s var(--ease), background .25s var(--ease),
+             box-shadow .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+}
+.btn svg{ width:15px; height:15px; flex:none; }
+.btn-primary{ background:var(--accent); color:#fff; }
+.btn-primary:hover{
+  background:#12A3A3; transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(14,140,140,.32); text-decoration:none;
+}
+.btn-ghost{ border-color:rgba(255,255,255,.28); color:#E7EFF5; }
+.btn-ghost:hover{
+  border-color:#fff; background:rgba(255,255,255,.07);
+  transform:translateY(-2px); text-decoration:none;
+}
+
+/* The animated process diagram (signature element) */
+.hero-figure{ justify-self:end; width:100%; max-width:400px; }
+.flow-svg{ width:100%; height:auto; }
+.flow-svg .node{ fill:rgba(255,255,255,.04); stroke:#39566E; stroke-width:1.2; }
+.flow-svg .node-live{ stroke:var(--accent); }
+.flow-svg .label{ font-family:'IBM Plex Mono', monospace; font-size:9.5px; fill:#8FA6B9; letter-spacing:.08em; }
+.flow-svg .label-live{ fill:#8FE0DF; }
+.flow-svg .link{ stroke:#39566E; stroke-width:1.2; fill:none; }
+.flow-svg .bar{ fill:var(--accent); opacity:.85; }
+.flow-svg .bar-dim{ fill:#39566E; }
+.flow-caption{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:#5F7789; margin-top:14px; text-align:right;
+}
+
+/* ============================================================
+   5. SECTION SHELL
+   Each section sits on a hairline "spine" with a marker at the
+   head — a nod to a process map running down the page.
+   ============================================================ */
+.section{
+  position:relative;
+  padding:82px 0;
+  border-top:1px solid var(--line);
+}
+.section:first-of-type{ border-top:0; }
+.section > .container{ position:relative; padding-left:calc(22px + var(--rail)); }
+/* vertical spine */
+.section > .container::before{
+  content:""; position:absolute; left:22px; top:8px; bottom:0;
+  width:1px; background:linear-gradient(var(--line), rgba(221,229,236,0));
+}
+
+.section-head{ position:relative; margin-bottom:40px; max-width:64ch; }
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--brass); display:block; margin-bottom:12px;
+}
+/* square node sitting on the spine */
+.eyebrow::before{
+  content:""; position:absolute; left:calc(-1 * var(--rail) - 4px); top:5px;
+  width:9px; height:9px; background:var(--paper);
+  border:1.5px solid var(--brass); transform:rotate(45deg);
+}
+.section h2{ font-size:clamp(1.7rem,3.4vw,2.3rem); font-weight:700; }
+.section-head p{ margin-top:.4em; }
+
+/* ============================================================
+   6. CARDS & SHARED PIECES
+   ============================================================ */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 26px 24px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#C4D2DD;
+  box-shadow:0 14px 34px rgba(11,29,44,.09);
+}
+.card h3{ font-size:1.12rem; margin-bottom:.35em; }
+.card p:last-child{ margin-bottom:0; }
+
+.grid{ display:grid; gap:18px; }
+.grid-2{ grid-template-columns:repeat(2,1fr); }
+.grid-3{ grid-template-columns:repeat(3,1fr); }
+
+.meta{
+  font-family:var(--mono); font-size:12px; letter-spacing:.06em;
+  color:#8496A6; margin-bottom:14px;
+}
+
+/* Tag chips for tools */
+.tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.tag{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.04em;
+  padding:5px 10px; border:1px solid var(--line); border-radius:2px;
+  background:#FAFCFD; color:var(--ink-soft);
+  transition:border-color .25s var(--ease), color .25s var(--ease), background .25s var(--ease);
+}
+.tag:hover{ border-color:var(--accent); color:var(--accent-deep); background:#F1FAFA; }
+
+/* ============================================================
+   7. ABOUT
+   ============================================================ */
+.about-grid{ display:grid; grid-template-columns:1.35fr .65fr; gap:44px; align-items:start; }
+.about-lead{ font-size:1.13rem; color:var(--ink-soft); }
+.facts{ border-left:2px solid var(--accent); padding-left:20px; }
+.facts li{ margin-bottom:16px; }
+.facts li:last-child{ margin-bottom:0; }
+.facts strong{
+  display:block; font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:#8496A6; font-weight:500; margin-bottom:2px;
+}
+.facts span{ color:var(--ink); font-size:15px; }
+
+/* ============================================================
+   8. SKILLS — animated proficiency bars
+   ============================================================ */
+.skill{ margin-bottom:26px; }
+.skill:last-child{ margin-bottom:0; }
+.skill-top{
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:16px; margin-bottom:9px;
+}
+.skill-name{ font-family:var(--display); font-weight:600; color:var(--ink); font-size:1rem; }
+.skill-val{ font-family:var(--mono); font-size:12px; color:#8496A6; }
+.bar{ height:5px; background:#E4EBF0; border-radius:99px; overflow:hidden; }
+.bar-fill{
+  display:block; height:100%; width:0;                 /* JS sets the final width */
+  background:linear-gradient(90deg, var(--accent-deep), #17B0AE);
+  border-radius:99px;
+  transition:width 1.25s var(--ease);
+}
+.skill-note{ font-size:14.5px; margin:8px 0 0; }
+
+/* ============================================================
+   9. EXPERIENCE — timeline
+   ============================================================ */
+.timeline{ border-left:1px solid var(--line); padding-left:28px; }
+.role{ position:relative; padding-bottom:38px; }
+.role:last-child{ padding-bottom:0; }
+.role::before{
+  content:""; position:absolute; left:-33px; top:7px;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--surface); border:2px solid var(--accent);
+}
+.role h3{ font-size:1.16rem; margin-bottom:.2em; }
+.role .org{ font-family:var(--body); font-weight:600; color:var(--accent-deep); }
+.role ul li{
+  position:relative; padding-left:20px; margin-bottom:8px; font-size:15.5px;
+}
+.role ul li::before{
+  content:""; position:absolute; left:0; top:11px;
+  width:7px; height:1px; background:var(--brass);
+}
+
+/* ============================================================
+   10. CONTACT + FOOTER
+   ============================================================ */
+.contact{ background:var(--ink); color:#A9BECE; border-top:0; }
+.contact .container::before{ background:linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,0)); }
+.contact h2{ color:#fff; }
+.contact .eyebrow::before{ background:var(--ink); }
+.contact-lead{ max-width:56ch; color:#93A9BC; }
+.contact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+.contact-card{
+  display:block; padding:22px; text-decoration:none;
+  border:1px solid rgba(255,255,255,.14); border-radius:var(--radius);
+  background:rgba(255,255,255,.03);
+  transition:transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.contact-card:hover{
+  transform:translateY(-4px); border-color:rgba(255,255,255,.4);
+  background:rgba(255,255,255,.06); text-decoration:none;
+}
+.contact-card .k{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--brass); display:block; margin-bottom:8px;
+}
+.contact-card .v{ color:#EAF2F7; font-size:15.5px; word-break:break-word; }
+
+.site-footer{
+  background:var(--ink); color:#63798B; padding:26px 0 34px;
+  border-top:1px solid rgba(255,255,255,.09);
+  font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+}
+.site-footer .container{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.site-footer a{ color:#8FA6B9; }
+
+/* ============================================================
+   11. SCROLL ANIMATIONS
+   Elements start slightly offset + transparent; the
+   IntersectionObserver in the script adds .is-visible.
+   ============================================================ */
+.reveal{
+  opacity:0; transform:translateY(22px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.is-visible{ opacity:1; transform:none; }
+/* stagger children by index (set via --i in the markup order by JS) */
+.reveal[data-delay="1"]{ transition-delay:.09s; }
+.reveal[data-delay="2"]{ transition-delay:.18s; }
+.reveal[data-delay="3"]{ transition-delay:.27s; }
+.reveal[data-delay="4"]{ transition-delay:.36s; }
+.reveal[data-delay="5"]{ transition-delay:.45s; }
+
+/* Hero load sequence */
+.hero-anim{ opacity:0; transform:translateY(18px); animation:riseIn .9s var(--ease) forwards; }
+.hero-anim.d1{ animation-delay:.05s; }
+.hero-anim.d2{ animation-delay:.16s; }
+.hero-anim.d3{ animation-delay:.27s; }
+.hero-anim.d4{ animation-delay:.38s; }
+.hero-anim.d5{ animation-delay:.49s; }
+@keyframes riseIn{ to{ opacity:1; transform:none; } }
+
+/* The diagram draws itself on load */
+.draw{ stroke-dasharray:var(--len,300); stroke-dashoffset:var(--len,300); animation:draw 1.5s var(--ease) .35s forwards; }
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+.pop{ opacity:0; animation:pop .6s var(--ease) forwards; }
+@keyframes pop{ to{ opacity:1; } }
+
+/* ============================================================
+   12. RESPONSIVE
+   ============================================================ */
+@media (max-width:960px){
+  .hero-grid{ grid-template-columns:1fr; gap:44px; }
+  .hero-figure{ justify-self:start; max-width:340px; }
+  .flow-caption{ text-align:left; }
+  .about-grid{ grid-template-columns:1fr; gap:32px; }
+  .grid-3{ grid-template-columns:repeat(2,1fr); }
+  .contact-grid{ grid-template-columns:1fr 1fr; }
+}
+
+@media (max-width:760px){
+  body{ font-size:16px; }
+  :root{ --rail:0px; }
+
+  /* Collapse the spine on small screens — the marker moves inline */
+  .section > .container{ padding-left:22px; }
+  .section > .container::before{ display:none; }
+  .eyebrow::before{ position:static; display:inline-block; margin-right:9px; vertical-align:middle; }
+
+  /* Slide-down mobile menu */
+  .nav-toggle{ display:inline-flex; }
+  .nav-links{
+    position:absolute; left:0; right:0; top:68px;
+    flex-direction:column; align-items:flex-start; gap:0;
+    background:var(--surface); border-bottom:1px solid var(--line);
+    padding:6px 22px 14px;
+    max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .4s var(--ease), opacity .3s var(--ease);
+  }
+  .nav-links.is-open{ max-height:420px; opacity:1; }
+  .nav-links a{ width:100%; padding:11px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .nav-links a:last-child{ border-bottom:0; }
+
+  .hero{ padding:62px 0 58px; }
+  .section{ padding:60px 0; }
+  .grid-2,.grid-3,.contact-grid{ grid-template-columns:1fr; }
+  .btn{ flex:1 1 auto; justify-content:center; }
+  .hero-spec{ gap:0 26px; }
+}
+
+/* ============================================================
+   13. ACCESSIBILITY — respect reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .reveal,.hero-anim{ opacity:1; transform:none; }
+  .draw{ stroke-dashoffset:0; }
+}
+
+/* ============================================================
+   14. PRINT — so the page saves cleanly as a PDF résumé
+   ============================================================ */
+@media print{
+  .site-header,.hero-figure,.btn-row{ display:none; }
+  body{ background:#fff; color:#000; font-size:11pt; }
+  .hero,.contact,.site-footer{ background:#fff; color:#000; }
+  .hero h1,.contact h2,.contact-card .v,.hero-title{ color:#000; }
+  .section{ padding:18pt 0; page-break-inside:avoid; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========================= HEADER ========================= -->
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="nav-mark" href="#top">DEEPAK<span>.</span>ROY</a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#experience">Experience</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ========================= HERO ========================= -->
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="container">
+      <div class="hero-grid">
+
+        <div>
+          <p class="hero-eyebrow hero-anim d1">Dublin, Ireland</p>
+
+          <h1 id="hero-name" class="hero-anim d1">Deepak Roy M</h1>
+
+          <p class="hero-title hero-anim d2">
+            MSc International Business &nbsp;|&nbsp; Business Analyst &amp; Consultant
+          </p>
+
+          <p class="hero-tagline hero-anim d3">
+            I turn messy operational problems into clear requirements, mapped processes and
+            reporting people actually use — across shipping operations, retail digitalisation
+            and digital media.
+          </p>
+
+          <!-- Spec block: the header of a project brief -->
+          <dl class="hero-spec hero-anim d4">
+            <div>
+              <dt>Focus</dt>
+              <dd>Business analysis &amp; process improvement</dd>
+            </div>
+            <div>
+              <dt>Toolkit</dt>
+              <dd>Jira · Power BI · Visio · Tableau</dd>
+            </div>
+            <div>
+              <dt>In progress</dt>
+              <dd>SAP Technology Consultant</dd>
+            </div>
+          </dl>
+
+          <div class="btn-row hero-anim d5">
+            <a class="btn btn-primary" href="https://linkedin.com/in/roybusinessanalyst" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.24 8.25h4.5V24H.24zM8.5 8.25h4.31v2.15h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.5v-7.9c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.16V24H8.5z"/></svg>
+              View LinkedIn
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/DeepakRoyce" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+              View GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- SIGNATURE ELEMENT: a small process map that draws itself on load.
+             Left column = the AS-IS/TO-BE flow, right = the reporting output. -->
+        <figure class="hero-figure hero-anim d3">
+          <svg class="flow-svg" viewBox="0 0 320 250" role="img" aria-label="Diagram: process discovery leads to requirements, then to a reporting dashboard.">
+            <!-- connectors -->
+            <path class="link draw" style="--len:40" d="M60 56 V86"/>
+            <path class="link draw" style="--len:40" d="M60 122 V152"/>
+            <path class="link draw" style="--len:120" d="M126 104 H196"/>
+            <!-- nodes -->
+            <g class="pop" style="animation-delay:.5s">
+              <rect class="node" x="10" y="26" width="116" height="30" rx="3"/>
+              <text class="label" x="24" y="45">DISCOVER</text>
+            </g>
+            <g class="pop" style="animation-delay:.75s">
+              <rect class="node" x="10" y="88" width="116" height="30" rx="3"/>
+              <text class="label" x="24" y="107">MAP &amp; DEFINE</text>
+            </g>
+            <g class="pop" style="animation-delay:1s">
+              <rect class="node node-live" x="10" y="150" width="116" height="30" rx="3"/>
+              <text class="label label-live" x="24" y="169">DELIVER</text>
+            </g>
+            <!-- reporting panel -->
+            <g class="pop" style="animation-delay:1.25s">
+              <rect class="node" x="196" y="26" width="114" height="154" rx="3"/>
+              <text class="label" x="210" y="46">REPORTING</text>
+              <rect class="bar-dim" x="210" y="150" width="14" height="16" rx="1"/>
+              <rect class="bar-dim" x="232" y="136" width="14" height="30" rx="1"/>
+              <rect class="bar"     x="254" y="112" width="14" height="54" rx="1"/>
+              <rect class="bar"     x="276" y="88"  width="14" height="78" rx="1"/>
+              <path class="link" d="M210 76 H296"/>
+            </g>
+          </svg>
+          <figcaption class="flow-caption">How I work</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= ABOUT ========================= -->
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Profile</span>
+        <h2 id="about-h">Analysis that ends in a decision</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-lead">
+            I'm a business analyst and consultant based in Dublin with an MSc in International
+            Business from National College of Ireland and a BBA from Loyola College.
+          </p>
+          <p>
+            My experience spans operations analytics at a shipping company, a retail
+            digitalisation project that moved stock tracking onto a cloud-based system, and
+            running the analytics and content strategy behind a growing YouTube channel. In each
+            case the work has been the same shape: understand how the process actually runs
+            today, document it, agree what "better" means with the people doing the job, and put
+            reporting in place so the change holds.
+          </p>
+          <p>
+            I'm comfortable across the analyst toolkit — requirements and user stories in Jira and
+            Confluence, AS-IS/TO-BE mapping in Visio and Lucidchart, workshops in Mural, and
+            dashboards in Power BI and Tableau. I'm currently completing SAP Technology
+            Consultant training to pair that with enterprise systems knowledge.
+          </p>
+        </div>
+
+        <ul class="facts reveal" data-delay="1">
+          <li><strong>Based in</strong><span>Dublin, Ireland</span></li>
+          <li><strong>Education</strong><span>MSc International Business, NCI</span></li>
+          <li><strong>Working on</strong><span>SAP Technology Consultant</span></li>
+          <li><strong>Open to</strong><span>Business analyst &amp; consulting roles</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= SKILLS ========================= -->
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2 id="skills-h">Skills</h2>
+        <p>Four areas I work in, and the tools I use to do it.</p>
+      </div>
+
+      <!-- EDIT: the data-level values (0–100) drive the bar widths. -->
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <div class="skill">
+            <div class="skill-top">
+              <span class="skill-name">Business analysis</span>
+              <span class="skill-val" data-count="90">90%</span>
+            </div>
+            <div class="bar"><span class="bar-fill" data-level="90"></span></div>
+            <p class="skill-note">Requirements gathering, user stories, AS-IS/TO-BE process mapping,
+              gap analysis, stakeholder workshops, UAT support, documentation.</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-delay="1">
+          <div class="skill">
+            <div class="skill-top">
+              <span class="skill-name">Data &amp; analytics</span>
+              <span class="skill-val" data-count="85">85%</span>
+            </div>
+            <div class="bar"><span class="bar-fill" data-level="85"></span></div>
+            <p class="skill-note">Operational reporting, KPI definition, dashboard design, data
+              cleaning and validation, trend and performance analysis.</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-delay="2">
+          <div class="skill">
+            <div class="skill-top">
+              <span class="skill-name">Tools &amp; platforms</span>
+              <span class="skill-val" data-count="88">88%</span>
+            </div>
+            <div class="bar"><span class="bar-fill" data-level="88"></span></div>
+            <p class="skill-note">Day-to-day delivery tooling across documentation, diagramming
+              and BI.</p>
+            <div class="tags">
+              <span class="tag">Jira</span><span class="tag">Confluence</span>
+              <span class="tag">Mural</span><span class="tag">MS Visio</span>
+              <span class="tag">Lucidchart</span><span class="tag">Power BI</span>
+              <span class="tag">Tableau</span><span class="tag">Excel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal" data-delay="3">
+          <div class="skill">
+            <div class="skill-top">
+              <span class="skill-name">Leadership &amp; communication</span>
+              <span class="skill-val" data-count="87">87%</span>
+            </div>
+            <div class="bar"><span class="bar-fill" data-level="87"></span></div>
+            <p class="skill-note">Stakeholder communication, facilitation, team coordination,
+              event planning and delivery, presenting findings to non-technical audiences.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS + EDUCATION ================= -->
+  <section class="section" id="credentials" aria-labelledby="cred-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Credentials</span>
+        <h2 id="cred-h">Certifications &amp; education</h2>
+      </div>
+
+      <h3 class="reveal" style="margin-bottom:16px">Certifications</h3>
+      <div class="grid grid-3" style="margin-bottom:44px">
+        <article class="card reveal">
+          <p class="meta">Career Ireland</p>
+          <h3>Business Analytics</h3>
+          <p>Applied analytics for business decision-making and reporting.</p>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <p class="meta">Coursera</p>
+          <h3>Business Intelligence</h3>
+          <p>BI concepts, data modelling fundamentals and dashboard practice.</p>
+        </article>
+        <article class="card reveal" data-delay="2">
+          <p class="meta">In progress</p>
+          <h3>SAP Technology Consultant</h3>
+          <p>Enterprise systems and consulting delivery — currently ongoing.</p>
+        </article>
+      </div>
+
+      <h3 class="reveal" style="margin-bottom:16px">Education</h3>
+      <div class="grid grid-2">
+        <article class="card reveal">
+          <!-- EDIT: add years, e.g. <p class="meta">National College of Ireland · 2023–2024</p> -->
+          <p class="meta">National College of Ireland · Dublin</p>
+          <h3>MSc International Business</h3>
+          <p>Postgraduate study in international business strategy, operations and management.</p>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <!-- EDIT: add years here too -->
+          <p class="meta">Loyola College</p>
+          <h3>BBA — Bachelor of Business Administration</h3>
+          <p>Foundation in management, finance, marketing and business operations.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= EXPERIENCE ========================= -->
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Track record</span>
+        <h2 id="exp-h">Work experience</h2>
+      </div>
+
+      <!-- EDIT: add dates to each role, e.g. <p class="meta">Dublin · 2024 — Present</p> -->
+      <div class="timeline">
+        <article class="role reveal">
+          <h3>Operations Analyst <span class="org">— Pluto Shipping</span></h3>
+          <p class="meta">Operations &amp; analytics</p>
+          <ul>
+            <li>Analysed shipping and operational data to support day-to-day decision-making.</li>
+            <li>Built and maintained reporting for management on operational performance.</li>
+            <li>Identified process bottlenecks and supported improvements to workflows.</li>
+            <li>Worked with internal teams to keep data accurate and reporting consistent.</li>
+          </ul>
+        </article>
+
+        <article class="role reveal" data-delay="1">
+          <h3>Retail Assistant <span class="org">— SPAR</span></h3>
+          <p class="meta">Retail operations · Digitalisation project</p>
+          <ul>
+            <li>Contributed to a digitalisation project that moved stock tracking onto a
+                cloud-based system.</li>
+            <li>Documented the existing manual process and helped define how the new system
+                should work in practice.</li>
+            <li>Supported colleagues through the transition, including hands-on training on the
+                new workflow.</li>
+            <li>Delivered store operations and customer service alongside the project work.</li>
+          </ul>
+        </article>
+
+        <article class="role reveal" data-delay="2">
+          <h3>Media Director <span class="org">— YouTube Channel</span></h3>
+          <p class="meta">Content strategy &amp; audience analytics</p>
+          <ul>
+            <li>Set content strategy and production schedule for the channel.</li>
+            <li>Used channel analytics to guide topics, formats and publishing decisions.</li>
+            <li>Coordinated production end to end, from planning through to publishing.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= LEADERSHIP ========================= -->
+  <section class="section" id="leadership" aria-labelledby="lead-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Beyond the role</span>
+        <h2 id="lead-h">Leadership</h2>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card reveal">
+          <p class="meta">Rotaract</p>
+          <h3>Committee &amp; leadership roles</h3>
+          <p>Held leadership positions within Rotaract, coordinating members, running meetings
+             and taking responsibility for club initiatives.</p>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <p class="meta">Event management</p>
+          <h3>End-to-end event delivery</h3>
+          <p>Planned and delivered events from concept through to execution — scheduling,
+             logistics, volunteer coordination and on-the-day management.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PROJECTS ========================= -->
+  <section class="section" id="projects" aria-labelledby="proj-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2 id="proj-h">Projects &amp; highlights</h2>
+        <p>Three pieces of work that show how I approach a problem.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <p class="meta">SPAR · Retail</p>
+          <h3>Cloud-based stock system</h3>
+          <p>Helped move stock tracking from a manual process to a cloud-based system — mapping
+             the current process, defining what the new workflow needed to do, and supporting
+             the team through the switch.</p>
+          <div class="tags"><span class="tag">Process mapping</span><span class="tag">Requirements</span><span class="tag">Change support</span></div>
+        </article>
+
+        <article class="card reveal" data-delay="1">
+          <p class="meta">Pluto Shipping · Operations</p>
+          <h3>Operations reporting</h3>
+          <p>Built the analysis and reporting layer around shipping operations so managers could
+             see performance clearly and act on it, rather than pulling numbers together by hand.</p>
+          <div class="tags"><span class="tag">Reporting</span><span class="tag">KPIs</span><span class="tag">Data analysis</span></div>
+        </article>
+
+        <article class="card reveal" data-delay="2">
+          <p class="meta">Media · Digital</p>
+          <h3>YouTube channel growth</h3>
+          <p>Grew a channel by treating it as an analytics problem: reading audience data,
+             testing formats, and letting the numbers shape the content calendar.</p>
+          <div class="tags"><span class="tag">Analytics</span><span class="tag">Content strategy</span><span class="tag">Production</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= CONTACT ========================= -->
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Get in touch</span>
+        <h2 id="contact-h">Let's talk</h2>
+        <p class="contact-lead">Open to business analyst and consulting roles in Dublin and
+           further afield. The quickest way to reach me is LinkedIn.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- EDIT: replace the placeholder email below with your real address -->
+        <a class="contact-card reveal" href="mailto:your.email@example.com">
+          <span class="k">Email</span>
+          <span class="v">your.email@example.com</span>
+        </a>
+        <a class="contact-card reveal" data-delay="1" href="https://linkedin.com/in/roybusinessanalyst" target="_blank" rel="noopener">
+          <span class="k">LinkedIn</span>
+          <span class="v">/in/roybusinessanalyst</span>
+        </a>
+        <a class="contact-card reveal" data-delay="2" href="https://github.com/DeepakRoyce" target="_blank" rel="noopener">
+          <span class="k">GitHub</span>
+          <span class="v">/DeepakRoyce</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span id="year">2026</span> Deepak Roy M · Dublin, Ireland</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   1. MOBILE MENU
+   ============================================================ */
+const toggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('primary-nav');
+
+toggle.addEventListener('click', () => {
+  const open = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!open));
+  navLinks.classList.toggle('is-open', !open);
+});
+
+// Close the menu after choosing a link
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    navLinks.classList.remove('is-open');
+  });
+});
+
+/* ============================================================
+   2. HEADER BORDER ON SCROLL
+   ============================================================ */
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive:true });
+onScroll();
+
+/* ============================================================
+   3. REVEAL ON SCROLL
+   Adds .is-visible once an element enters the viewport, then
+   stops observing it so it never re-animates.
+   ============================================================ */
+const revealItems = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+revealItems.forEach(el => revealObserver.observe(el));
+
+/* ============================================================
+   4. SKILL BARS
+   Bars fill (and the percentage counts up) the first time the
+   skills section is scrolled into view.
+   ============================================================ */
+const skillsSection = document.getElementById('skills');
+
+const countUp = (el, target) => {
+  const duration = 1200;
+  const start = performance.now();
+  const step = now => {
+    const p = Math.min((now - start) / duration, 1);
+    // ease-out so it slows as it lands
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '%';
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const skillsObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.level + '%';
+    });
+
+    // Skip the counter for anyone who prefers reduced motion
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      entry.target.querySelectorAll('.skill-val').forEach(val => {
+        countUp(val, Number(val.dataset.count));
+      });
+    }
+
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.25 });
+
+if (skillsSection) skillsObserver.observe(skillsSection);
+
+/* ============================================================
+   5. FOOTER YEAR
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
